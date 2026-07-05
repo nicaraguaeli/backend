@@ -618,6 +618,7 @@ export default function ArticleDetail({
               <AdSpace
                 variant="horizontal"
                 imageUrl={asset(`storage/${inContentBanner.file_path}`)}
+                mimeType={inContentBanner.mime_type}
                 link={inContentBanner.link || '#'}
                 label="Publicidad"
               />
@@ -697,6 +698,7 @@ export default function ArticleDetail({
               <AdSpace
                 variant="square"
                 imageUrl={asset(`storage/${sidebarAdBanner.file_path}`)}
+                mimeType={sidebarAdBanner.mime_type}
                 link={sidebarAdBanner.link || '#'}
                 label="Publicidad"
                 className="mb-4"

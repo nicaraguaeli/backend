@@ -15,7 +15,9 @@ use App\Http\Controllers\Api\YoutubeController;
 
 Route::get('/youtube', [YoutubeController::class, 'index']);
 Route::get('/', function () {
-    // Cache the entire home page data payload for 5 minutes (Fix 1)
+    // Cache news/categories data for 5 minutes (heavy queries).
+    // ⚠️ Banners are intentionally excluded from the cache so that
+    //    toggling is_active is reflected immediately on every page load.
     $data = Cache::remember('home_page_data', now()->addMinutes(5), function () {
 
         // 1. Latest News (Hero)
@@ -32,13 +34,23 @@ Route::get('/', function () {
             ->orderBy('created_at', 'desc')
             ->first();
 
-        // 2. Most Read News (Sidebar)
+        // 2. Most Read News (Sidebar) — últimas 72 horas con mayor tráfico
         $mostReadNews = \App\Models\News::with(['categories', 'author'])
             ->where('is_published', true)
-            ->where('published_at', '>=', now()->subDays(7))
+            ->where('published_at', '>=', now()->subHours(72))
             ->orderBy('views', 'desc')
             ->take(5)
             ->get();
+
+        // Fallback: si no hay noticias en las últimas 72h con views, tomar las más recientes del período
+        if ($mostReadNews->isEmpty()) {
+            $mostReadNews = \App\Models\News::with(['categories', 'author'])
+                ->where('is_published', true)
+                ->where('published_at', '>=', now()->subHours(72))
+                ->orderBy('published_at', 'desc')
+                ->take(5)
+                ->get();
+        }
 
         // 3. Featured News
         $featuredNews = \App\Models\News::with(['categories', 'author'])
@@ -96,9 +108,6 @@ Route::get('/', function () {
             ->take(4)
             ->get();
 
-        // 7. Banners
-        $banners = \App\Models\Banner::where('is_active', true)->get();
-
         // 8. Videos ABC TV — served directly from JSON (Fix 3)
         $videos = [];
         if (Storage::disk('local')->exists('youtube_videos.json')) {
@@ -127,10 +136,13 @@ Route::get('/', function () {
             'featuredCategories' => $featuredCategories,
             'nacionalesNews'     => $serializeCollection($nacionalesNews),
             'internationalNews'  => $serializeCollection($internationalNews),
-            'banners'            => $banners,
             'videos'             => $videos,
         ];
     });
+
+    // 7. Banners — siempre frescos de BD (no se cachean) para que el toggle
+    //    de is_active se refleje en la siguiente carga de página sin excepción.
+    $data['banners'] = \App\Models\Banner::where('is_active', true)->get();
 
     // Extraer la URL de la imagen hero para preload en el <head> del Blade,
     // ANTES de que React monte. Esto es lo que realmente mejora el LCP.

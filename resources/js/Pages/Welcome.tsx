@@ -45,7 +45,7 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
     const getBanner = (position: string) => {
         const positionBanners = banners.filter(b => b.position === position);
         if (positionBanners.length === 0) return null;
-        // Return a random banner from the available ones for this position
+        // Retorna un banner aleatorio entre los disponibles para esa posición
         return positionBanners[Math.floor(Math.random() * positionBanners.length)];
     };
 
@@ -65,6 +65,7 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
                     <AdSpace
                         variant="horizontal"
                         imageUrl={asset(`storage/${homeTopBanner.file_path}`)}
+                        mimeType={homeTopBanner.mime_type}
                         link={homeTopBanner.link || '#'}
                         label="Publicidad"
                     />
@@ -96,6 +97,7 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
                                 <AdSpace
                                     variant="horizontal"
                                     imageUrl={asset(`storage/${contentBanner.file_path}`)}
+                                    mimeType={contentBanner.mime_type}
                                     link={contentBanner.link || '#'}
                                     label="Publicidad"
                                 />
@@ -118,6 +120,7 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
                                 <AdSpace
                                     variant="square"
                                     imageUrl={asset(`storage/${sidebarBanner.file_path}`)}
+                                    mimeType={sidebarBanner.mime_type}
                                     link={sidebarBanner.link || '#'}
                                     label="Publicidad"
                                 />
@@ -168,24 +171,24 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
                     <AdSpace
                         variant="horizontal"
                         imageUrl={asset(`storage/${footerBanner.file_path}`)}
+                        mimeType={footerBanner.mime_type}
                         link={footerBanner.link || '#'}
                         label="Publicidad"
                     />
                 </div>
             )}
 
-            {/* ── BILLBOARD 970×250 — before NacionalesSection ── */}
+            {/* ── BILLBOARD 970×250 — entre secciones ── */}
             {billboardBanner && (
                 <div className="container-fluid px-0 my-4">
-                    <a href={billboardBanner.link || '#'} target="_blank" rel="noopener noreferrer" className="d-block">
-                        <img
-                            src={asset(`storage/${billboardBanner.file_path}`)}
-                            alt="Publicidad"
-                            className="w-100"
-                            style={{ maxHeight: '250px', objectFit: 'cover', display: 'block' }}
-                        />
-                    </a>
-                    <p className="text-center text-muted mb-0" style={{ fontSize: '0.6rem', letterSpacing: '1px', textTransform: 'uppercase' }}>Publicidad</p>
+                    <AdSpace
+                        variant="billboard"
+                        imageUrl={asset(`storage/${billboardBanner.file_path}`)}
+                        mimeType={billboardBanner.mime_type}
+                        link={billboardBanner.link || '#'}
+                        label="Publicidad"
+                        className="mb-0"
+                    />
                 </div>
             )}
 

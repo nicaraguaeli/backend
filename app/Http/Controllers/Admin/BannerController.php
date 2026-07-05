@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Banner;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 
 class BannerController extends Controller
 {
@@ -26,11 +27,10 @@ class BannerController extends Controller
             'file' => 'required|file|mimes:jpeg,png,jpg,gif,mp4,webm|max:51200',
             'link' => 'nullable|url|max:255',
             'position' => 'nullable|string|max:50',
-            // 'is_active' removed, defaulting to true
         ]);
 
         $data = $request->only(['link', 'position']);
-        $data['is_active'] = true; // Default to active on creation
+        $data['is_active'] = true;
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
@@ -40,6 +40,8 @@ class BannerController extends Controller
         }
 
         Banner::create($data);
+
+        Cache::forget('home_page_data');
 
         return redirect()->route('admin.banners.index')->with('success', 'Banner creado exitosamente.');
     }
@@ -55,6 +57,9 @@ class BannerController extends Controller
         if ($request->expectsJson() && $request->has('is_active')) {
             $request->validate(['is_active' => 'boolean']);
             $banner->update(['is_active' => filter_var($request->input('is_active'), FILTER_VALIDATE_BOOLEAN)]);
+
+            Cache::forget('home_page_data');
+
             return response()->json(['success' => true, 'message' => 'Estado actualizado.']);
         }
 
@@ -67,7 +72,6 @@ class BannerController extends Controller
         $data = $request->only(['link', 'position']);
         
         if ($request->hasFile('file')) {
-            // Delete old file
             if ($banner->file_path) {
                 Storage::disk('public')->delete($banner->file_path);
             }
@@ -79,6 +83,8 @@ class BannerController extends Controller
 
         $banner->update($data);
 
+        Cache::forget('home_page_data');
+
         return redirect()->route('admin.banners.index')->with('success', 'Banner actualizado.');
     }
 
@@ -88,6 +94,9 @@ class BannerController extends Controller
             Storage::disk('public')->delete($banner->file_path);
         }
         $banner->delete();
+
+        Cache::forget('home_page_data');
+
         return redirect()->route('admin.banners.index')->with('success', 'Banner eliminado.');
     }
 }
