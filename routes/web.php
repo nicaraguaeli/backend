@@ -88,10 +88,31 @@ Route::get('/', function () {
         }
         $moreNews = $moreNewsQuery->take(6)->get();
 
-        // 5. Featured Categories
+        // Serializar autor (definido antes de usarlo)
+        $serializeAuthor = fn($news) => array_merge($news->toArray(), [
+            'author' => $news->serialized_author,
+        ]);
+        $serializeCollection = fn($col) => $col->map($serializeAuthor)->values();
+
+        // 5. Featured Categories (con las últimas 4 noticias publicadas por categoría)
         $featuredCategories = \App\Models\Category::where('is_active', true)
             ->where('is_featured', true)
-            ->get();
+            ->with(['news' => function ($q) {
+                $q->where('is_published', true)
+                  ->orderBy('published_at', 'desc')
+                  ->take(4)
+                  ->with(['categories', 'author']);
+            }])
+            ->get()
+            ->map(function ($category) use ($serializeAuthor) {
+                $arr = $category->toArray();
+                $arr['latest_news'] = $category->news->map(function ($n) use ($serializeAuthor) {
+                    return array_merge($n->toArray(), [
+                        'author' => $n->serialized_author,
+                    ]);
+                })->values()->toArray();
+                return $arr;
+            });
 
         // 6. Nacionales / Internacionales
         $nacionalesNews = \App\Models\News::with(['categories', 'author'])
@@ -120,12 +141,6 @@ Route::get('/', function () {
                     ->all();
             }
         }
-
-        // Serializar autor
-        $serializeAuthor = fn($news) => array_merge($news->toArray(), [
-            'author' => $news->serialized_author,
-        ]);
-        $serializeCollection = fn($col) => $col->map($serializeAuthor)->values();
 
         return [
             'latestNews'         => $latestNews ? $serializeAuthor($latestNews) : null,

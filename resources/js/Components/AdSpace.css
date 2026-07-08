@@ -1,0 +1,61 @@
+/*
+ * AdSpace — Responsive banner component styles
+ * -----------------------------------------------
+ * Las alturas se definen aquí (no en inline styles) para que las
+ * @media queries funcionen correctamente en todos los dispositivos.
+ */
+
+/* ── Contenedor base ── */
+.ad-box {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ── Alturas por variante — Desktop ── */
+.ad-box-horizontal { height: 120px; }
+.ad-box-billboard  { height: 250px; }
+.ad-box-square     { height: 250px; }
+.ad-box-sidebar    { height: 300px; }
+
+/* ── Media & video llenan el contenedor exactamente ── */
+.ad-box img,
+.ad-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Efectos hover ── */
+.ad-hover { transition: opacity 0.2s ease; }
+.ad-hover:hover { opacity: 0.88; }
+
+.ad-placeholder-inner { transition: transform 0.3s ease; }
+.ad-placeholder-inner:hover { transform: translateY(-3px); }
+.ad-placeholder-inner:hover .btn { transform: scale(1.05); }
+
+/* ── Responsivo: tabletas (≤991px) ── */
+@media (max-width: 991px) {
+  .ad-box-horizontal { height: 90px;  }
+  .ad-box-billboard  { height: 180px; }
+}
+
+/* ── Responsivo: móviles (≤767px) ── */
+@media (max-width: 767px) {
+  .ad-box-horizontal { height: 65px;  }
+  .ad-box-billboard  { height: 110px; }
+  .ad-box-square     { height: 180px; }
+  .ad-box-sidebar    { height: 200px; }
+}
+
+/* ── Responsivo: móviles pequeños (≤480px) ── */
+@media (max-width: 480px) {
+  .ad-box-horizontal { height: 55px;  }
+  .ad-box-billboard  { height: 90px;  }
+  .ad-box-square     { height: 150px; }
+  .ad-box-sidebar    { height: 180px; }
+}

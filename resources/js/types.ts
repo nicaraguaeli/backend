@@ -20,6 +20,7 @@ export interface Category {
   theme_color_secondary?: string;
   custom_url?: string;
   children?: Category[];
+  latest_news?: ArticleData[];
 }
 
 export interface BlogPost {
