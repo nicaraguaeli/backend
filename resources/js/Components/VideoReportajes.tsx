@@ -48,7 +48,7 @@ export default function VideoReportajes({ onBack }: VideoReportajesProps) {
     const loadVideos = async () => {
       setIsLoadingVideos(true);
       try {
-        const data = await fetchYoutubeVideos('', 50);
+        const data = await fetchYoutubeVideos('', 200);
         const mapped = data.map((v: any, index: number) => ({
           id: v.id,
           slug: v.id,
@@ -56,8 +56,8 @@ export default function VideoReportajes({ onBack }: VideoReportajesProps) {
           description: v.description,
           thumbnail: v.thumbnail,
           videoUrl: v.videoUrl,
-          category: 'Reportajes',
-          date: new Date(v.date).toLocaleDateString(),
+          category: v.category || 'Otros',
+          date: v.date || '',
           duration: '',
           views: '',
           featured: index === 0
@@ -105,7 +105,11 @@ export default function VideoReportajes({ onBack }: VideoReportajesProps) {
       categoryCounts[video.category] = (categoryCounts[video.category] || 0) + 1;
     });
 
-    const uniqueCategories = Object.keys(categoryCounts).sort();
+    const uniqueCategories = Object.keys(categoryCounts).sort((a, b) => {
+      if (a === 'Otros') return 1;
+      if (b === 'Otros') return -1;
+      return a.localeCompare(b, 'es');
+    });
     return [
       { name: 'Todos', count: videos.length },
       ...uniqueCategories.map(cat => ({ name: cat, count: categoryCounts[cat] }))
@@ -367,7 +371,7 @@ export default function VideoReportajes({ onBack }: VideoReportajesProps) {
           <div className="d-flex align-items-center gap-2">
             <div className="stat-badge"></div>
             <h3 className="h5 fw-bold text-dark mb-0">
-              {activeCategory === 'Todos' ? '🎬 Todos los Videos' : `📂 ${activeCategory}`}
+              {activeCategory === 'Todos' ? '🎬 En Directo' : `📂 ${activeCategory}`}
             </h3>
           </div>
           <span className="badge bg-light text-secondary px-3 py-2">

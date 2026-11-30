@@ -14,6 +14,7 @@ use App\Http\Controllers\Blog\NewsController as BlogNewsController;
 use App\Http\Controllers\Api\YoutubeController;
 
 Route::get('/youtube', [YoutubeController::class, 'index']);
+Route::get('/youtube/playlists', [YoutubeController::class, 'playlists']);
 Route::get('/', function () {
     // Cache news/categories data for 5 minutes (heavy queries).
     // ⚠️ Banners are intentionally excluded from the cache so that

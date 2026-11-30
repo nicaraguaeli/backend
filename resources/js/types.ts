@@ -89,6 +89,24 @@ export interface Video {
   category?: string;
 }
 
+export interface YoutubePlaylist {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  itemCount: number;
+  publishedAt: string;
+  date: string;
+  playlistUrl: string;
+  embedUrl: string;
+  category: string;
+}
+
+export interface YoutubePlaylistCategory {
+  category: string;
+  playlists: YoutubePlaylist[];
+}
+
 export interface JobListing {
   id: string;
   title: string;
