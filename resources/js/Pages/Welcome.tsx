@@ -109,8 +109,14 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
                     <aside className="col-lg-auto" style={{ width: '350px' }}>
                         <div className="d-flex flex-column gap-4 sticky-top" style={{ top: '100px', zIndex: 10 }}>
 
-                            {/* Most Read Widget */}
-                            <MostRead items={mostReadNews || []} />
+
+
+                            {/* Nacional News Widget */}
+                            <MostRead
+                                items={nacionalesNews || []}
+                                title="NOTICIAS NACIONALES"
+                                badge="Nacional"
+                            />
 
                             {/* International News Widget */}
                             <InternationalNews items={internationalNews || []} />
@@ -138,7 +144,8 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
                 onPostClick={(slug) => router.visit(route('news.show', { slug }))}
                 isFallback={isFallbackFeatured}
             />
-            <FeaturedCategories
+
+           // <FeaturedCategories
                 categories={featuredCategories}
                 onCategoryClick={(slug) => router.visit(route('category.show', { slug }))}
             />
@@ -195,7 +202,7 @@ const Welcome = ({ latestNews, mostReadNews = [], featuredNews = [], moreNews = 
 
 
 
-            <NacionalesSection news={nacionalesNews} />
+
 
             <JobsCallToAction />
             <NewsTicker

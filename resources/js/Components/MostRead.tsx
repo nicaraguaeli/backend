@@ -8,9 +8,11 @@ import { ArticleData } from '../types';
 interface MostReadProps {
   items: ArticleData[];
   className?: string;
+  title?: string;
+  badge?: string;
 }
 
-export default function MostRead({ items, className = '' }: MostReadProps) {
+export default function MostRead({ items, className = '', title = 'LO MÁS LEÍDO', badge = 'Semana' }: MostReadProps) {
   // Use strictly the provided items from the database
   const displayItems = items || [];
 
@@ -21,9 +23,9 @@ export default function MostRead({ items, className = '' }: MostReadProps) {
       <div className="p-3 border-bottom d-flex align-items-center justify-content-between">
         <h3 className="h6 mb-0 fw-bold text-dark font-serif d-flex align-items-center gap-2">
           <TrendingUp size={18} className="text-abc-red" />
-          LO MÁS LEÍDO
+          {title}
         </h3>
-        <span className="badge bg-light text-secondary border">Semana</span>
+        <span className="badge bg-light text-secondary border">{badge}</span>
       </div>
 
       <div>

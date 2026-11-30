@@ -50,11 +50,6 @@ class NewsController extends Controller
         // Increment views
         $news->increment('views');
 
-        // Check if article belongs to a featured category
-        $hasFeaturedCategory = $news->categories->contains(function ($category) {
-            return $category->is_featured;
-        });
-
         // Prepare Meta Data for SEO/Sharing
         $meta = [
             'title' => $news->title . ' | Radio ABC Stereo',
@@ -150,7 +145,7 @@ class NewsController extends Controller
             ->get();
 
 
-        return \Inertia\Inertia::render($hasFeaturedCategory ? 'FeaturedArticle' : 'Article', [
+        return \Inertia\Inertia::render('Article', [
             'article'                  => $articleData,
             'mostReadNews'             => $serializeNews($mostReadNews),
             'relatedNews'              => $serializeNews($relatedNews),

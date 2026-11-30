@@ -2,17 +2,18 @@ import React from 'react';
 import { Link } from '@inertiajs/react';
 import { Briefcase, ArrowRight, Search } from 'lucide-react';
 import { route } from 'ziggy-js';
+import RadioSchedule from './RadioSchedule';
 
 export default function JobsCallToAction() {
     return (
         <section className="py-5 bg-light my-5">
             <div className="container">
-                <div className="row justify-content-center">
-                    <div className="col-lg-10">
-                        <div className="card border-0 shadow-sm overflow-hidden bg-white">
-                            <div className="card-body p-0">
-                                <div className="row g-0 align-items-center">
-                                    <div className="col-md-8 p-4 p-md-5">
+                <div className="row g-4 align-items-stretch">
+                    <div className="col-lg-8">
+                        <div className="card border-0 shadow-sm overflow-hidden bg-white h-100">
+                            <div className="card-body p-0 h-100">
+                                <div className="row g-0 align-items-stretch h-100">
+                                    <div className="col-md-8 p-4 p-md-5 d-flex flex-column justify-content-center">
                                         <div className="d-flex align-items-center gap-3 mb-3">
                                             <div className="bg-abc-blue text-white p-3 rounded-circle">
                                                 <Briefcase size={24} />
@@ -49,6 +50,10 @@ export default function JobsCallToAction() {
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div className="col-lg-4">
+                        <RadioSchedule />
                     </div>
                 </div>
             </div>

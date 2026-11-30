@@ -232,13 +232,6 @@ Route::get('/programacion', [App\Http\Controllers\CorporateController::class, 'p
 Route::get('/category/{slug}', function ($slug) {
     $category = \App\Models\Category::where('slug', $slug)->firstOrFail();
 
-    // Si es una categoría destacada, usar el layout especial
-    if ($category->is_featured) {
-        return Inertia::render('FeaturedCategory', [
-            'category' => $category
-        ]);
-    }
-
     // Obtener los posts de la categoría desde el backend
     $posts = \App\Models\News::with(['author', 'categories'])
         ->where('is_published', true)

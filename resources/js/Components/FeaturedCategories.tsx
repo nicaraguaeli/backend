@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import { asset } from '@/url';
-import { Heart, MessageCircle, Music, Trophy, Headphones, Tv, ArrowRight, Sparkles } from 'lucide-react';
-import RadioSchedule from './RadioSchedule';
+import { ArrowRight } from 'lucide-react';
 import { Category, ArticleData } from '@/types';
 import { route } from 'ziggy-js';
+import PostGrid from './PostGrid';
 
 interface FeaturedCategoriesProps {
   categories?: Category[];
@@ -12,10 +12,11 @@ interface FeaturedCategoriesProps {
   onNavigate?: (view: string) => void;
 }
 
-const ICONS = [Heart, MessageCircle, Music, Trophy, Headphones, Tv, Sparkles];
 const COLORS = ['#6f42c1', '#ffc107', '#0dcaf0', '#198754', '#d63384', '#dc3545'];
 
-
+const isDeportivasCategory = (cat: Category) =>
+  cat.name.toLowerCase().includes('deportivas') ||
+  cat.slug.toLowerCase().includes('deport');
 
 interface CategoryRowProps {
   cat: Category;
@@ -23,7 +24,7 @@ interface CategoryRowProps {
   onCategoryClick?: (slug: string) => void;
 }
 
-function CategoryNewsRow({ cat, index, onCategoryClick }: CategoryRowProps) {
+function DeportivasCategoryRow({ cat, index, onCategoryClick }: CategoryRowProps) {
   const color = cat.theme_color || COLORS[index % COLORS.length];
   const colorSecondary = cat.theme_color_secondary;
   const gradient = colorSecondary
@@ -42,7 +43,7 @@ function CategoryNewsRow({ cat, index, onCategoryClick }: CategoryRowProps) {
   };
 
   return (
-    <div className="fc-row">
+    <div className="fc-row shadow-sm">
       {/* Category Header Strip */}
       <div className="fc-header" style={{ background: gradient }}>
         <div className="fc-header-bg" style={{ backgroundImage: `url(${catImage})` }} />
@@ -107,19 +108,7 @@ function CategoryNewsRow({ cat, index, onCategoryClick }: CategoryRowProps) {
   );
 }
 
-export default function FeaturedCategories({ categories = [], onCategoryClick, onNavigate }: FeaturedCategoriesProps) {
-
-  const displayCategories = categories.map((cat, index) => ({
-    id: cat.id,
-    title: cat.name,
-    subtitle: 'Explora más',
-    icon: ICONS[index % ICONS.length],
-    color: cat.theme_color || COLORS[index % COLORS.length],
-    colorSecondary: cat.theme_color_secondary,
-    image: cat.image_path ? asset(`storage/${cat.image_path}`) : 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600&auto=format&fit=crop',
-    target: cat.slug
-  }));
-
+export default function FeaturedCategories({ categories = [], onCategoryClick }: FeaturedCategoriesProps) {
   const handleClick = (e: React.MouseEvent, slug: string) => {
     e.preventDefault();
     if (onCategoryClick) {
@@ -127,116 +116,74 @@ export default function FeaturedCategories({ categories = [], onCategoryClick, o
     }
   };
 
+  const regularCategories = categories.filter((cat) => !isDeportivasCategory(cat));
+  const deportivasCategories = categories.filter((cat) => isDeportivasCategory(cat));
+
+  if (categories.length === 0) return null;
+
   return (
-    <section className="featured-categories-section py-5 position-relative overflow-hidden w-100">
-
-      {/* Background */}
-      <div className="position-absolute top-0 start-0 w-100 h-100 z-0"
-        style={{ background: 'radial-gradient(ellipse at bottom, #0f172a 0%, #020617 100%)' }}>
-      </div>
-
-      {/* Mesh Texture */}
-      <div className="position-absolute top-0 start-0 w-100 h-100 z-0 opacity-20"
-        style={{
-          backgroundImage: 'linear-gradient(rgba(255, 215, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 215, 0, 0.1) 1px, transparent 1px)',
-          backgroundSize: '40px 40px'
-        }}>
-      </div>
-
-      {/* Glow */}
-      <div className="position-absolute top-0 start-50 translate-middle w-75 h-50 bg-abc-blue rounded-circle blur-4xl opacity-10"></div>
-
-      <div className="container position-relative z-1">
-
-        {/* ── PART 1: Section Header + Grid + RadioSchedule (diseño original) ── */}
+    <section className="featured-categories-section py-5 bg-white w-100">
+      <div className="container">
         <div className="text-center mb-5">
-          <span className="text-abc-gold text-uppercase fw-bold small letter-spacing-2 mb-2 d-block">Explora Nuestro Contenido</span>
-          <h2 className="display-5 fw-bold text-white font-serif mb-0 d-flex align-items-center justify-content-center gap-3">
-            <span className="d-none d-md-block" style={{ height: '1px', width: '50px', background: 'var(--abc-gold)' }}></span>
-            DE INTERES
-            <span className="d-none d-md-block" style={{ height: '1px', width: '50px', background: 'var(--abc-gold)' }}></span>
+          <span className="text-abc-red text-uppercase fw-bold small letter-spacing-2 mb-2 d-block">
+            Explora Nuestro Contenido
+          </span>
+          <h2 className="display-6 fw-bold text-abc-blue font-serif mb-0 d-flex align-items-center justify-content-center gap-3">
+            <span className="d-none d-md-block" style={{ height: '2px', width: '40px', background: 'var(--abc-red, #d90429)' }}></span>
+            DE INTERÉS
+            <span className="d-none d-md-block" style={{ height: '2px', width: '40px', background: 'var(--abc-red, #d90429)' }}></span>
           </h2>
         </div>
 
-        <div className="row g-4 mb-5">
-          {/* Left Column: Categories Grid */}
-          <div className="col-lg-8">
-            <div className="row g-2 g-md-4">
-              {displayCategories.length > 0 ? (
-                displayCategories.map((cat, index) => {
-                  const isLarge = index < 2;
-                  const gradientStyle = cat.colorSecondary
-                    ? `linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 50%, ${cat.color} 80%, ${cat.colorSecondary} 100%)`
-                    : `linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 50%, ${cat.color} 100%)`;
-
-                  const bottomBarStyle = cat.colorSecondary
-                    ? `linear-gradient(to right, ${cat.color}, ${cat.colorSecondary})`
-                    : cat.color;
-
-                  return (
-                    <div key={cat.id} className={isLarge ? "col-6 col-md-6" : "col-6 col-md-4"}>
-                      <a href="#" onClick={(e) => handleClick(e, cat.target)} className="text-decoration-none h-100 d-block">
-                        <div
-                          className="vertical-card position-relative rounded-1 overflow-hidden h-100 border border-secondary border-opacity-25"
-                          style={{ minHeight: isLarge ? '450px' : '280px', background: '#000' }}
-                        >
-                          <div
-                            className="bg-image position-absolute top-0 start-0 w-100 h-100"
-                            style={{ backgroundImage: `url(${cat.image})`, backgroundSize: 'cover', backgroundPosition: 'center', transition: 'transform 0.8s ease' }}
-                          ></div>
-                          <div
-                            className="overlay position-absolute top-0 start-0 w-100 h-100"
-                            style={{ background: gradientStyle, opacity: 0.85 }}
-                          ></div>
-
-                          <div className="card-content position-relative h-100 d-flex flex-column justify-content-center align-items-center p-4 z-2 text-white text-center">
-                            <div className={`icon-container ${isLarge ? 'mb-4' : 'mb-3'}`}></div>
-                            <div className="text-container">
-                              <h3 className={`${isLarge ? 'h3' : 'h5'} fw-bold font-serif mb-2 lh-1 text-shadow`}>{cat.title}</h3>
-                              <p className="text-white-75 mb-4 text-uppercase tracking-wider fw-bold letter-spacing-2" style={{ fontSize: isLarge ? '0.8rem' : '0.7rem' }}>{cat.subtitle}</p>
-                              <div className="btn-wrapper opacity-0 translate-y-4">
-                                <span className={`btn btn-outline-light rounded-0 ${isLarge ? 'px-4 py-2' : 'px-3 py-1'} fw-bold text-uppercase border-2 btn-sm`}>Explorar</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="position-absolute bottom-0 start-0 w-100" style={{ height: '6px', background: bottomBarStyle }}></div>
-                        </div>
+        {/* 2 categorías por fila, 2 noticias por categoría (4 en total por fila) */}
+        {regularCategories.length > 0 && (
+          <div className="row g-4 g-lg-5 mb-5">
+            {regularCategories.map((cat) => {
+              const news: ArticleData[] = (cat.latest_news || []).slice(0, 2);
+              return (
+                <div key={cat.id} className="col-lg-6">
+                  <div className="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+                    <h3 className="h4 mb-0 fw-bold text-abc-blue font-serif ps-3 border-start border-4 border-secondary">
+                      <a
+                        href="#"
+                        onClick={(e) => handleClick(e, cat.slug)}
+                        className="text-decoration-none text-abc-blue"
+                      >
+                        {cat.name}
                       </a>
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="col-12 text-center text-white py-5">
-                  <p className="h5">No hay categorías destacadas disponibles.</p>
+                    </h3>
+                    <a
+                      href="#"
+                      onClick={(e) => handleClick(e, cat.slug)}
+                      className="text-decoration-none text-abc-blue small fw-bold d-flex align-items-center gap-1 flex-shrink-0"
+                    >
+                      Ver todo <ArrowRight size={14} />
+                    </a>
+                  </div>
+
+                  <PostGrid posts={news} columns={2} />
                 </div>
-              )}
-            </div>
-          </div>
-
-          {/* Right Column: Radio Schedule */}
-          <div className="col-lg-4">
-            <RadioSchedule />
-          </div>
-        </div>
-
-        {/* ── PART 2: Divider ── */}
-        {categories.length > 0 && (
-          <div className="fc-divider">
-            <span className="fc-divider-line" />
-            <span className="fc-divider-label">Últimas noticias por categoría</span>
-            <span className="fc-divider-line" />
+              );
+            })}
           </div>
         )}
 
-        {/* ── PART 2: Category Rows with News ── */}
-        {categories.length > 0 && (
+        {/* Deportivas ABC mantiene su diseño original */}
+        {deportivasCategories.length > 0 && (
           <div className="fc-rows">
-            {categories.map((cat, index) => (
-              <CategoryNewsRow key={cat.id} cat={cat} index={index} onCategoryClick={onCategoryClick} />
-            ))}
+            {deportivasCategories.map((cat) => {
+              const originalIndex = categories.findIndex((c) => c.id === cat.id);
+              return (
+                <DeportivasCategoryRow
+                  key={cat.id}
+                  cat={cat}
+                  index={originalIndex >= 0 ? originalIndex : 0}
+                  onCategoryClick={onCategoryClick}
+                />
+              );
+            })}
           </div>
         )}
-
       </div>
 
       <style>{`
