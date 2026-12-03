@@ -146,7 +146,7 @@ function uploadImageWithCaption(file, editor) {
     // Leer si el checkbox de marca de agua de contenido está marcado
     const applyWatermark = document.getElementById('add_watermark_summernote') && document.getElementById('add_watermark_summernote').checked ? '1' : '0';
     const watermarkOpacityInput = document.getElementById('watermark_opacity');
-    const watermarkOpacity = watermarkOpacityInput ? watermarkOpacityInput.value : '50';
+    const watermarkOpacity = watermarkOpacityInput ? watermarkOpacityInput.value : '20';
 
     let data = new FormData();
     data.append('image', file);

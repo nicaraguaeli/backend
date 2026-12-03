@@ -141,14 +141,14 @@
     {{-- Slider de opacidad --}}
     <div class="form-group mb-2" id="watermarkOpacityGroup">
         <label for="watermark_opacity_range" class="small mb-1">
-            Opacidad de la marca de agua: <strong id="watermarkOpacityValue">50</strong>%
+            Opacidad de la marca de agua: <strong id="watermarkOpacityValue">20</strong>%
         </label>
         <input type="range"
                id="watermark_opacity_range"
-               min="0" max="100" step="1" value="50"
+               min="0" max="100" step="1" value="20"
                class="form-control-range">
         {{-- Hidden input que se envía con el form --}}
-        <input type="hidden" name="watermark_opacity" id="watermark_opacity" value="50">
+        <input type="hidden" name="watermark_opacity" id="watermark_opacity" value="20">
     </div>
 
 <div id="watermarkUploadBox">

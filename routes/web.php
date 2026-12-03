@@ -197,7 +197,7 @@ Route::post('admin/summernote/upload', function (Illuminate\Http\Request $reques
             $watermark = $manager->read($watermarkBinary);
 
             // Redimensionar al tamaño completo de la imagen y colocar desde top-left (igual que la destacada)
-            $watermarkOpacity = max(0, min(100, $request->integer('watermark_opacity', 50)));
+            $watermarkOpacity = max(0, min(100, $request->integer('watermark_opacity', 20)));
             $watermark->resize($image->width(), $image->height());
 
             $image->place($watermark, 'top-left', 0, 0, $watermarkOpacity);

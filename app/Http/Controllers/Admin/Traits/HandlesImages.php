@@ -14,7 +14,7 @@ trait HandlesImages
     protected function handleImageUpload(Request $request, ?string $oldPath = null): ?string
     {
         $applyWatermark   = $request->boolean('add_watermark');
-        $watermarkOpacity = $request->integer('watermark_opacity', 25);
+        $watermarkOpacity = $request->integer('watermark_opacity', 20);
 
         // Caso: imagen recortada (base64)
         if ($request->filled('cropped_image')) {
