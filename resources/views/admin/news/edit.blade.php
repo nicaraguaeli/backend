@@ -145,11 +145,14 @@ function uploadImageWithCaption(file, editor) {
     const caption = prompt('Pie de foto (opcional):');
     // Leer si el checkbox de marca de agua de contenido está marcado
     const applyWatermark = document.getElementById('add_watermark_summernote') && document.getElementById('add_watermark_summernote').checked ? '1' : '0';
+    const watermarkOpacityInput = document.getElementById('watermark_opacity');
+    const watermarkOpacity = watermarkOpacityInput ? watermarkOpacityInput.value : '50';
 
     let data = new FormData();
     data.append('image', file);
     data.append('caption', caption ?? '');
     data.append('add_watermark', applyWatermark);
+    data.append('watermark_opacity', watermarkOpacity);
 
     fetch('/admin/summernote/upload', {
         method: 'POST',
